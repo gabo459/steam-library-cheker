@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Steam Library, Official Tags & PC Performance Explorer</title>
+  <title>Steam Library, Tags, Ofertas & PC Performance Explorer</title>
   <style>
     * {
       box-sizing: border-box;
@@ -83,7 +83,7 @@
       flex-direction: column;
       gap: 6px;
       flex: 1;
-      min-width: 190px;
+      min-width: 180px;
     }
 
     .input-box label {
@@ -111,16 +111,16 @@
       background: linear-gradient(90deg, #47bfff 0%, #1a9fff 100%);
       color: white;
       border: none;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 5px;
       font-weight: bold;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       transition: opacity 0.2s, transform 0.1s;
       height: 41px;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       white-space: nowrap;
     }
 
@@ -180,7 +180,7 @@
 
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 12px;
       margin-bottom: 20px;
     }
@@ -201,14 +201,14 @@
     }
 
     .summary-card h3 {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: #8f98a0;
       margin-bottom: 6px;
       text-transform: uppercase;
     }
 
     .summary-card .val {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: bold;
     }
 
@@ -223,7 +223,7 @@
 
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
       gap: 18px;
     }
 
@@ -245,7 +245,7 @@
     .game-banner-wrap {
       position: relative;
       width: 100%;
-      height: 128px;
+      height: 130px;
       background-color: #0d121a;
     }
 
@@ -268,6 +268,19 @@
       border-radius: 4px;
     }
 
+    .discount-corner-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: #4c6b22;
+      color: #beee11;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
     .game-info {
       padding: 14px;
       display: flex;
@@ -286,9 +299,87 @@
     .game-playtime {
       font-size: 0.78rem;
       color: #8f98a0;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
+    /* Bloque de Precio y Descuento estilo Steam */
+    .price-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #0d121a;
+      border: 1px solid #25384b;
+      border-radius: 5px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      min-height: 36px;
+    }
+
+    .price-label {
+      font-size: 0.74rem;
+      color: #8f98a0;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .steam-discount-widget {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .steam-discount-pct {
+      background-color: #4c6b22;
+      color: #beee11;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+    }
+
+    .steam-discount-prices {
+      background-color: #263645;
+      padding: 2px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      line-height: 1.15;
+    }
+
+    .steam-original-price {
+      font-size: 0.68rem;
+      color: #738895;
+      text-decoration: line-through;
+    }
+
+    .steam-final-price {
+      font-size: 0.84rem;
+      font-weight: bold;
+      color: #beee11;
+    }
+
+    .price-regular {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #c6d4df;
+    }
+
+    .price-free {
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: #66c0f4;
+    }
+
+    .price-na {
+      font-size: 0.78rem;
+      color: #6e7a85;
+      font-style: italic;
+    }
+
+    /* Badges de Rendimiento */
     .perf-badge {
       font-size: 0.78rem;
       font-weight: bold;
@@ -396,20 +487,33 @@
 
   <div class="container">
     <header>
-      <h1>🎮 Explorador de Juegos, Tags y Rendimiento PC en Steam</h1>
-      <p>Consulta tu biblioteca, descubre sus etiquetas/géneros y evalúa qué juegos correrán según las piezas de tu PC</p>
+      <h1>🎮 Explorador de Biblioteca Steam, Ofertas & Rendimiento PC</h1>
+      <p>Consulta tu biblioteca, revisa precios y descuentos actuales en tienda, y evalúa qué juegos correrán en tu PC</p>
     </header>
 
-    <!-- PANEL 1: CONSULTA DE CUENTA STEAM -->
+    <!-- PANEL 1: CONSULTA DE CUENTA STEAM Y REGIÓN DE TIENDA -->
     <div class="panel">
       <div class="search-group">
-        <div class="input-box">
+        <div class="input-box" style="flex: 2;">
           <label for="steamInput">Usuario o ID de Steam:</label>
           <input type="text" id="steamInput" placeholder="Ejemplo: gabo459, 76561198... o URL de perfil">
         </div>
+        <div class="input-box" style="max-width: 195px; min-width: 165px;">
+          <label for="regionSelect">Tienda / Moneda:</label>
+          <select id="regionSelect" onchange="onRegionChange()">
+            <option value="pe" selected>🇵🇪 Perú (PEN - S/.)</option>
+            <option value="us">🇺🇸 EE.UU. (USD - $)</option>
+            <option value="mx">🇲🇽 México (MXN - $)</option>
+            <option value="cl">🇨🇱 Chile (CLP - $)</option>
+            <option value="co">🇨🇴 Colombia (COP - $)</option>
+            <option value="ar">🇦🇷 Argentina (USD - $)</option>
+            <option value="es">🇪🇸 España (EUR - €)</option>
+          </select>
+        </div>
         <button id="btnSearch" onclick="fetchLibrary()">🔍 Consultar Biblioteca</button>
-        <button id="btnRetryMissing" onclick="retryMissingDetails()" style="background: #1e3a5f; color: #66c0f4;" title="Vuelve a consultar los juegos sin etiquetas o sin requisitos de PC">🔄 Reconsultar Faltantes</button>
-        <button id="btnClearCache" onclick="clearCache()" style="background: #3a1e1e; color: #ff8888;" title="Borra toda la memoria guardada localmente">🗑️ Limpiar Caché</button>
+        <button id="btnRefreshPrices" onclick="refreshPricesOnly()" style="background: #2d4a1e; color: #beee11; border: 1px solid #4c6b22;" title="Vuelve a consultar los precios y ofertas actuales">🏷️ Actualizar Ofertas</button>
+        <button id="btnRetryMissing" onclick="retryMissingDetails()" style="background: #1e3a5f; color: #66c0f4;" title="Vuelve a consultar los juegos sin etiquetas o requisitos">🔄 Faltantes</button>
+        <button id="btnClearCache" onclick="clearCache()" style="background: #3a1e1e; color: #ff8888;" title="Borra toda la memoria guardada localmente">🗑️ Caché</button>
       </div>
     </div>
 
@@ -523,13 +627,13 @@
     <!-- PANEL 3: MÉTRICAS Y FILTROS -->
     <div id="statsSection" style="display: none;">
       <div class="summary-grid">
-        <div class="summary-card" onclick="setPerfFilter('')" title="Mostrar toda la biblioteca">
+        <div class="summary-card" onclick="resetQuickFilters()" title="Mostrar toda la biblioteca">
           <h3>Total Juegos</h3>
           <div class="val" id="statTotal" style="color: #66c0f4;">0</div>
         </div>
-        <div class="summary-card" onclick="setPerfFilter('')" title="Horas totales acumuladas">
-          <h3>Horas Jugadas</h3>
-          <div class="val" id="statHours" style="color: #ffffff;">0 hrs</div>
+        <div class="summary-card" onclick="setPriceFilter('discounted')" title="Filtrar juegos con descuento actual">
+          <h3>🏷️ En Oferta Hoy</h3>
+          <div class="val" id="statDiscounted" style="color: #beee11;">0</div>
         </div>
         <div class="summary-card" onclick="setPerfFilter('excellent')" title="Filtrar Excelente">
           <h3>🟢 Excelente (60+ FPS)</h3>
@@ -555,25 +659,33 @@
 
       <div class="panel filter-bar">
         <div style="display: flex; gap: 10px; flex: 3; min-width: 300px; flex-wrap: wrap;">
-          <input type="text" id="filterText" placeholder="Buscar juego, género o requisito..." oninput="applyFilters()" style="flex: 1.2; min-width: 180px;">
+          <input type="text" id="filterText" placeholder="Buscar juego, género o requisito..." oninput="applyFilters()" style="flex: 1.2; min-width: 170px;">
           
-          <select id="perfSelect" onchange="applyFilters()" style="flex: 1.3; min-width: 220px;">
-            <option value="">🖥️ Todos los rendimientos...</option>
-            <option value="runnable">✅ Todos los que SÍ corren (Excelente + Bueno + Jugable)</option>
-            <option value="excellent">🟢 Excelente (1080p Medio/Alto, 60+ FPS)</option>
-            <option value="good">🔵 Bueno (1080p Bajo/Medio, 45-60 FPS)</option>
-            <option value="playable">🟡 Jugable con ajustes (720p/1080p Muy Bajo, 30-45 FPS)</option>
-            <option value="unplayable">🔴 No corre / Injugable</option>
-            <option value="software">🟣 Software / Utilidad (Corre sin problemas)</option>
+          <select id="priceSelect" onchange="applyFilters()" style="flex: 1.1; min-width: 190px;">
+            <option value="">💰 Todos los precios...</option>
+            <option value="discounted">🏷️ Con descuento activo</option>
+            <option value="discount50">🔥 Descuento de 50% o más</option>
+            <option value="free">🆓 Gratis / Free to Play</option>
+            <option value="regular">💳 Precio normal (sin oferta)</option>
           </select>
 
-          <select id="tagSelect" onchange="applyFilters()" style="flex: 1; min-width: 210px;">
-            <option value="">🏷️ Seleccionar etiqueta de Steam (300+)...</option>
+          <select id="perfSelect" onchange="applyFilters()" style="flex: 1.2; min-width: 205px;">
+            <option value="">🖥️ Todos los rendimientos...</option>
+            <option value="runnable">✅ Todos los que SÍ corren</option>
+            <option value="excellent">🟢 Excelente (60+ FPS)</option>
+            <option value="good">🔵 Bueno (45-60 FPS)</option>
+            <option value="playable">🟡 Jugable con ajustes (30-45 FPS)</option>
+            <option value="unplayable">🔴 No corre / Injugable</option>
+            <option value="software">🟣 Software / Utilidad</option>
+          </select>
+
+          <select id="tagSelect" onchange="applyFilters()" style="flex: 1; min-width: 195px;">
+            <option value="">🏷️ Etiquetas de Steam (300+)...</option>
           </select>
         </div>
         
         <div style="display: flex; gap: 10px;">
-          <button class="btn-export" onclick="exportCSV()" title="Exportar formato Excel con columna de rendimiento">📊 Exportar CSV (Excel)</button>
+          <button class="btn-export" onclick="exportCSV()" title="Exportar formato Excel con precios, descuentos y rendimiento">📊 Exportar CSV (Excel)</button>
           <button class="btn-export" style="background: #2a475e; color: #fff;" onclick="exportTXT()">📄 Exportar TXT</button>
         </div>
       </div>
@@ -584,7 +696,7 @@
 
   <script>
     const WORKER_URL = "https://library-worker.ernestoygabo.workers.dev/".replace(/\/$/, "");
-    const CACHE_KEY = "steam_games_perf_cache_v4";
+    const CACHE_KEY = "steam_games_perf_price_cache_v5";
     const PC_CONFIG_KEY = "steam_pc_hardware_v1";
 
     // --- DICCIONARIO OFICIAL DE ETIQUETAS DE STEAM (SteamDB) ---
@@ -1042,7 +1154,6 @@
         const rawCpus = await cpuRes.json();
         const rawGpus = await gpuRes.json();
 
-        // Deduplicar CPUs
         const seenCpus = new Set();
         catalogCPUs = [];
         rawCpus.forEach(c => {
@@ -1055,7 +1166,6 @@
           });
         });
 
-        // Deduplicar GPUs por chipset + VRAM
         const seenGpus = new Set();
         catalogGPUs = [];
         rawGpus.forEach(g => {
@@ -1073,7 +1183,6 @@
           }
         });
 
-        // Poblar datalists
         document.getElementById("cpuList").innerHTML = catalogCPUs
           .map(c => `<option value="${escapeHtml(c.name)}">`)
           .join("");
@@ -1099,7 +1208,6 @@
       if (!text) return 20;
       const t = text.toLowerCase();
 
-      // AMD Ryzen
       const ryzenMatch = t.match(/ryzen\s*([3579])\s*(\d{4})/i);
       if (ryzenMatch) {
         const tier = parseInt(ryzenMatch[1]);
@@ -1109,14 +1217,12 @@
         return Math.min(100, base);
       }
 
-      // Intel Core Ultra (Series 200+)
       const ultraMatch = t.match(/core\s*ultra\s*([579])\s*(\d{3})/i);
       if (ultraMatch) {
         const tier = parseInt(ultraMatch[1]);
         return Math.min(100, 72 + (tier * 3));
       }
 
-      // Intel Core i3/i5/i7/i9
       const intelMatch = t.match(/i([3579])[-\s]*(\d{4,5})/i);
       if (intelMatch) {
         const tier = parseInt(intelMatch[1]);
@@ -1126,14 +1232,12 @@
         return Math.min(100, Math.round(base));
       }
 
-      // Respaldo con especificaciones reales del catálogo si existe coincidencia
       const catMatch = catalogCPUs.find(c => c.name.toLowerCase() === t);
       if (catMatch && catMatch.cores > 0) {
         const specScore = (catMatch.cores * 4.5) + ((catMatch.boostClock || 3.5) * 6);
         return Math.min(100, Math.max(15, Math.round(specScore)));
       }
 
-      // CPUs antiguos / genéricos
       if (/core\s*2|dual\s*core|pentium|celeron|athlon|fx[-\s]*[468]\d{3}/i.test(t)) return 18;
       if (/quad\s*core|i5|i7|ryzen|xeon|threadripper/i.test(t)) return 45;
       return 25;
@@ -1143,13 +1247,11 @@
       if (!text) return { score: 15, inferredVram: 1, hasRT: false };
       const t = text.toLowerCase();
 
-      // Integradas
       if (/uhd\s*6\d0|hd\s*4\d00|hd\s*5\d0|intel\s*hd/i.test(t)) return { score: 8, inferredVram: 1, hasRT: false };
       if (/uhd\s*7\d0|iris\s*xe/i.test(t)) return { score: 14, inferredVram: 2, hasRT: false };
       if (/vega\s*[678]|radeon\s*graphics/i.test(t)) return { score: 17, inferredVram: 2, hasRT: false };
       if (/radeon\s*780m|890m/i.test(t)) return { score: 28, inferredVram: 4, hasRT: true };
 
-      // NVIDIA RTX 20 / 30 / 40 / 50
       const rtxMatch = t.match(/rtx\s*(\d{4})\s*(ti|super)?/i);
       if (rtxMatch) {
         const model = parseInt(rtxMatch[1]);
@@ -1165,7 +1267,6 @@
         return { score: Math.min(100, score), inferredVram: vram, hasRT: true };
       }
 
-      // NVIDIA GTX
       const gtxMatch = t.match(/gtx\s*(\d{3,4})\s*(ti|super)?/i);
       if (gtxMatch) {
         const model = parseInt(gtxMatch[1]);
@@ -1186,11 +1287,9 @@
         return { score, inferredVram: vram, hasRT: false };
       }
 
-      // NVIDIA GT
       if (/gt\s*1030/i.test(t)) return { score: 13, inferredVram: 2, hasRT: false };
       if (/gt\s*[67]\d0/i.test(t)) return { score: 9, inferredVram: 1, hasRT: false };
 
-      // AMD Radeon RX
       const rxMatch = t.match(/rx\s*(\d{3,4})\s*(xt|xtx|gre)?/i);
       if (rxMatch) {
         const model = parseInt(rxMatch[1]);
@@ -1209,7 +1308,6 @@
         return { score: Math.min(100, score), inferredVram: vram, hasRT: rt };
       }
 
-      // Intel Arc
       if (/arc\s*b580/i.test(t)) return { score: 62, inferredVram: 12, hasRT: true };
       if (/arc\s*b570/i.test(t)) return { score: 55, inferredVram: 10, hasRT: true };
       if (/arc\s*a770/i.test(t)) return { score: 62, inferredVram: 16, hasRT: true };
@@ -1224,11 +1322,9 @@
       const gpuVal = document.getElementById('gpuInput').value.trim();
       const vramSelect = document.getElementById('vramSelect');
 
-      // 1. Buscar coincidencia exacta en el catálogo cargado
       const matchedGpu = catalogGPUs.find(g => g.label.toLowerCase() === gpuVal.toLowerCase());
       let detectedVram = matchedGpu ? matchedGpu.vram : 0;
 
-      // 2. Si no está en el catálogo, detectar "(X GB)" en el texto escrito
       if (!detectedVram) {
         const explicitMatch = gpuVal.match(/\((\d+)\s*GB\)/i);
         if (explicitMatch) {
@@ -1290,8 +1386,58 @@
       } catch (e) {}
 
       if (allGames.length > 0) {
-        recalculateAllPerformance();
+        recalculateAllMetrics();
       }
+    }
+
+    // --- PARSER DE PRECIOS Y DESCUENTOS DE STEAM ---
+    function parsePriceInfo(details, cc) {
+      if (!details) {
+        return {
+          cc,
+          status: 'unavailable',
+          discountPercent: 0,
+          initialFormatted: '',
+          finalFormatted: 'No disponible en tienda'
+        };
+      }
+
+      if (details.is_free) {
+        return {
+          cc,
+          status: 'free',
+          discountPercent: 0,
+          initialFormatted: '',
+          finalFormatted: 'Gratis / Free to Play'
+        };
+      }
+
+      if (details.price_overview) {
+        const po = details.price_overview;
+        const discount = Number(po.discount_percent) || 0;
+        const finalFmt = po.final_formatted || `${po.currency || ''} ${(po.final / 100).toFixed(2)}`.trim();
+        let initialFmt = po.initial_formatted || '';
+
+        if (discount > 0 && !initialFmt && po.initial) {
+          initialFmt = `${po.currency || ''} ${(po.initial / 100).toFixed(2)}`.trim();
+        }
+
+        return {
+          cc,
+          status: discount > 0 ? 'discounted' : 'regular',
+          discountPercent: discount,
+          initialFormatted: initialFmt,
+          finalFormatted: finalFmt
+        };
+      }
+
+      return {
+        cc,
+        status: 'unavailable',
+        discountPercent: 0,
+        initialFormatted: '',
+        finalFormatted: 'No disponible en tienda'
+      };
     }
 
     // --- PARSER DE REQUISITOS OFICIALES DE STEAM ---
@@ -1470,18 +1616,23 @@
       };
     }
 
-    function recalculateAllPerformance() {
+    function recalculateAllMetrics() {
       const pc = getActivePC();
       let counts = { excellent: 0, good: 0, playable: 0, unplayable: 0, software: 0 };
+      let discountedCount = 0;
 
       allGames.forEach(g => {
         g.perf = evaluateGamePerformance(g, pc);
         if (counts[g.perf.tier] !== undefined) {
           counts[g.perf.tier]++;
         }
+        if (g.priceInfo && g.priceInfo.discountPercent > 0) {
+          discountedCount++;
+        }
       });
 
       document.getElementById('statTotal').textContent = allGames.length;
+      document.getElementById('statDiscounted').textContent = discountedCount;
       document.getElementById('statExcellent').textContent = counts.excellent;
       document.getElementById('statGood').textContent = counts.good;
       document.getElementById('statPlayable').textContent = counts.playable;
@@ -1512,20 +1663,54 @@
     }
 
     function clearCache() {
-      if (confirm("¿Deseas eliminar la memoria de etiquetas y requisitos guardados en este navegador?")) {
+      if (confirm("¿Deseas eliminar la memoria de etiquetas, precios y requisitos guardados en este navegador?")) {
         localStorage.removeItem(CACHE_KEY);
         alert("Caché borrada correctamente.");
       }
     }
 
+    function onRegionChange() {
+      if (allGames.length > 0) {
+        refreshPricesOnly();
+      }
+    }
+
+    function refreshPricesOnly() {
+      if (allGames.length === 0) {
+        alert("Primero consulta tu biblioteca de Steam.");
+        return;
+      }
+
+      const cache = getCache();
+      allGames.forEach(g => {
+        if (cache[g.appid]) {
+          delete cache[g.appid].priceInfo;
+        }
+        g.loadedDetails = false;
+      });
+
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
+      } catch (e) {}
+
+      const statusBox = document.getElementById('statusBox');
+      statusBox.style.display = "block";
+      statusBox.textContent = `🏷️ Actualizando precios y descuentos para ${allGames.length} juegos...`;
+
+      fetchDetailsForBatch(allGames, statusBox);
+    }
+
     function retryMissingDetails() {
       const cache = getCache();
+      const activeCC = document.getElementById('regionSelect').value;
       let clearedCount = 0;
 
       allGames.forEach(g => {
-        if (!g.loadedSpecs || !g.tags || g.tags.length === 0 || g.tags.includes("Sin Ficha en Tienda")) {
+        const missingPrice = !g.priceInfo || g.priceInfo.cc !== activeCC;
+        const missingTags = !g.loadedDetails || !g.tags || g.tags.length === 0 || g.tags.includes("Sin Ficha en Tienda");
+        if (missingPrice || missingTags) {
           delete cache[g.appid];
-          g.loadedSpecs = false;
+          g.loadedDetails = false;
           clearedCount++;
         }
       });
@@ -1535,14 +1720,14 @@
       } catch (e) {}
 
       if (clearedCount === 0) {
-        alert("Todos los juegos ya poseen etiquetas y requisitos actualizados.");
+        alert("Todos los juegos ya tienen etiquetas, requisitos y precios actualizados.");
         return;
       }
 
-      const pendingGames = allGames.filter(g => !g.loadedSpecs);
+      const pendingGames = allGames.filter(g => !g.loadedDetails);
       const statusBox = document.getElementById('statusBox');
       statusBox.style.display = "block";
-      statusBox.textContent = `🔄 Reconsultando ${pendingGames.length} juegos sin etiquetas o requisitos...`;
+      statusBox.textContent = `🔄 Reconsultando ${pendingGames.length} juegos...`;
 
       fetchDetailsForBatch(pendingGames, statusBox);
     }
@@ -1577,6 +1762,7 @@
       const input = document.getElementById('steamInput').value;
       const statusBox = document.getElementById('statusBox');
       const btn = document.getElementById('btnSearch');
+      const activeCC = document.getElementById('regionSelect').value;
 
       if (!input.trim()) {
         alert("Ingresa un usuario o ID de Steam.");
@@ -1608,40 +1794,43 @@
 
         allGames = rawGames.map(g => {
           const cached = cache[g.appid];
-          const hasSpecs = Boolean(cached && cached.hasSpecs);
+          const isFullyCached = Boolean(
+            cached &&
+            cached.hasSpecs &&
+            cached.priceInfo &&
+            cached.priceInfo.cc === activeCC
+          );
 
           return {
             appid: g.appid,
             name: g.name,
             playtime: (g.playtime_forever / 60).toFixed(1),
             imgUrl: `https://cdn.akamai.steamstatic.com/steam/apps/${g.appid}/header.jpg`,
-            tags: hasSpecs ? (cached.tags || []) : [],
-            categories: hasSpecs ? (cached.categories || []) : [],
-            year: hasSpecs ? (cached.year || "") : "",
-            appType: hasSpecs ? (cached.appType || "game") : "game",
-            minSpec: hasSpecs ? cached.minSpec : null,
-            recSpec: hasSpecs ? cached.recSpec : null,
-            loadedSpecs: hasSpecs,
+            tags: isFullyCached ? (cached.tags || []) : [],
+            categories: isFullyCached ? (cached.categories || []) : [],
+            year: isFullyCached ? (cached.year || "") : "",
+            appType: isFullyCached ? (cached.appType || "game") : "game",
+            minSpec: isFullyCached ? cached.minSpec : null,
+            recSpec: isFullyCached ? cached.recSpec : null,
+            priceInfo: isFullyCached ? cached.priceInfo : null,
+            loadedDetails: isFullyCached,
             perf: null
           };
         });
 
         allGames.forEach(g => {
-          if (!g.loadedSpecs) pendingGames.push(g);
+          if (!g.loadedDetails) pendingGames.push(g);
         });
 
-        let totalHours = allGames.reduce((acc, g) => acc + parseFloat(g.playtime), 0);
-        document.getElementById('statHours').textContent = `${totalHours.toFixed(0)} hrs`;
         document.getElementById('statsSection').style.display = "block";
-
-        recalculateAllPerformance();
+        recalculateAllMetrics();
 
         const cachedCount = allGames.length - pendingGames.length;
 
         if (pendingGames.length === 0) {
-          statusBox.textContent = `⚡ ¡Carga instantánea! Se recuperaron ${allGames.length} juegos con etiquetas y requisitos de PC desde la caché local.`;
+          statusBox.textContent = `⚡ ¡Carga instantánea! Se recuperaron ${allGames.length} juegos con precios, etiquetas y requisitos desde la caché local.`;
         } else {
-          statusBox.textContent = `📦 Se cargaron ${cachedCount} juegos desde la caché. Obteniendo etiquetas y requisitos de ${pendingGames.length} juegos...`;
+          statusBox.textContent = `📦 ${cachedCount} juegos en caché. Obteniendo precios, etiquetas y requisitos de ${pendingGames.length} juegos...`;
           await fetchDetailsForBatch(pendingGames, statusBox);
         }
 
@@ -1654,18 +1843,19 @@
 
     async function fetchDetailsForBatch(gamesList, statusBox) {
       const pc = getActivePC();
+      const activeCC = document.getElementById('regionSelect').value;
       let count = 0;
 
       for (const game of gamesList) {
         count++;
-        statusBox.textContent = `⏳ Obteniendo etiquetas y requisitos (${count}/${gamesList.length}): ${game.name}...`;
+        statusBox.textContent = `⏳ Consultando ficha, precio y requisitos (${count}/${gamesList.length}): ${game.name}...`;
 
         let retries = 0;
         let success = false;
 
         while (!success && retries < 2) {
           try {
-            const res = await fetch(`${WORKER_URL}/?action=app_details&appid=${game.appid}`);
+            const res = await fetch(`${WORKER_URL}/?action=app_details&appid=${game.appid}&cc=${encodeURIComponent(activeCC)}`);
             
             if (res.status === 429) {
               statusBox.textContent = `⏳ Pausa anti-bloqueo de Steam... reanudando en 2s (${count}/${gamesList.length})`;
@@ -1702,6 +1892,7 @@
                 game.appType = details.type || "game";
                 game.minSpec = details.pc_requirements ? parseReqBlock(details.pc_requirements.minimum) : null;
                 game.recSpec = details.pc_requirements ? parseReqBlock(details.pc_requirements.recommended) : null;
+                game.priceInfo = parsePriceInfo(details, activeCC);
               } else {
                 game.tags = ["Sin Ficha en Tienda"];
                 game.categories = [];
@@ -1709,9 +1900,10 @@
                 game.appType = "game";
                 game.minSpec = null;
                 game.recSpec = null;
+                game.priceInfo = parsePriceInfo(null, activeCC);
               }
 
-              game.loadedSpecs = true;
+              game.loadedDetails = true;
               game.perf = evaluateGamePerformance(game, pc);
 
               saveToCache(game.appid, {
@@ -1721,7 +1913,8 @@
                 year: game.year,
                 appType: game.appType,
                 minSpec: game.minSpec,
-                recSpec: game.recSpec
+                recSpec: game.recSpec,
+                priceInfo: game.priceInfo
               });
 
               success = true;
@@ -1733,13 +1926,13 @@
         }
 
         if (count % 4 === 0 || count === gamesList.length) {
-          recalculateAllPerformance();
+          recalculateAllMetrics();
         }
 
         await new Promise(r => setTimeout(r, 150));
       }
 
-      statusBox.textContent = `✅ Carga completada. Todos los juegos fueron evaluados para tu PC.`;
+      statusBox.textContent = `✅ Carga completada. Todos los precios, descuentos y requisitos fueron actualizados.`;
     }
 
     // --- RENDERIZADO Y FILTROS ---
@@ -1751,8 +1944,19 @@
         .replace(/"/g, "&quot;");
     }
 
+    function resetQuickFilters() {
+      document.getElementById('perfSelect').value = '';
+      document.getElementById('priceSelect').value = '';
+      applyFilters();
+    }
+
     function setPerfFilter(tier) {
       document.getElementById('perfSelect').value = tier;
+      applyFilters();
+    }
+
+    function setPriceFilter(priceMode) {
+      document.getElementById('priceSelect').value = priceMode;
       applyFilters();
     }
 
@@ -1775,6 +1979,34 @@
       }
     }
 
+    function renderPriceHtml(priceInfo) {
+      if (!priceInfo) {
+        return `<span class="price-na">Cargando precio...</span>`;
+      }
+
+      if (priceInfo.status === 'discounted' && priceInfo.discountPercent > 0) {
+        return `
+          <div class="steam-discount-widget">
+            <span class="steam-discount-pct">-${priceInfo.discountPercent}%</span>
+            <div class="steam-discount-prices">
+              ${priceInfo.initialFormatted ? `<span class="steam-original-price">${escapeHtml(priceInfo.initialFormatted)}</span>` : ''}
+              <span class="steam-final-price">${escapeHtml(priceInfo.finalFormatted)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (priceInfo.status === 'free') {
+        return `<span class="price-free">${escapeHtml(priceInfo.finalFormatted)}</span>`;
+      }
+
+      if (priceInfo.status === 'regular') {
+        return `<span class="price-regular">${escapeHtml(priceInfo.finalFormatted)}</span>`;
+      }
+
+      return `<span class="price-na">${escapeHtml(priceInfo.finalFormatted || 'No disponible')}</span>`;
+    }
+
     function renderGrid() {
       const grid = document.getElementById('gamesGrid');
       grid.innerHTML = "";
@@ -1785,6 +2017,7 @@
 
         const perf = game.perf || { tier: 'good', label: 'Calculando...' };
         const perfClass = `perf-${perf.tier}`;
+        const hasDiscount = game.priceInfo && game.priceInfo.discountPercent > 0;
 
         const tagsHtml = game.tags.map(t => {
           const isFallback = t === "Sin Ficha en Tienda" || t === "General";
@@ -1805,17 +2038,24 @@
         card.innerHTML = `
           <div class="game-banner-wrap">
             <img class="game-banner" src="${game.imgUrl}" onerror="this.src='https://via.placeholder.com/460x215/1b2838/66c0f4?text=${encodeURIComponent(game.name)}'" alt="${escapeHtml(game.name)}">
+            ${hasDiscount ? `<span class="discount-corner-badge">-${game.priceInfo.discountPercent}%</span>` : ''}
             ${game.year ? `<span class="year-badge">${game.year}</span>` : ''}
           </div>
           <div class="game-info">
             <div class="game-title">${escapeHtml(game.name)}</div>
             <div class="game-playtime">⏱️ ${game.playtime} horas jugadas</div>
+            
+            <div class="price-box">
+              <span class="price-label">${hasDiscount ? '🔥 Oferta' : 'Tienda'}</span>
+              ${renderPriceHtml(game.priceInfo)}
+            </div>
+
             <div class="perf-badge ${perfClass}">${escapeHtml(perf.label)}</div>
             ${reqHtml}
             <div class="tag-container">
               ${tagsHtml}
               ${catsHtml}
-              ${(!game.loadedSpecs) ? '<span style="font-size: 0.7rem; color: #8f98a0;">Analizando requisitos...</span>' : ''}
+              ${(!game.loadedDetails) ? '<span style="font-size: 0.7rem; color: #8f98a0;">Analizando ficha...</span>' : ''}
             </div>
           </div>
         `;
@@ -1828,11 +2068,13 @@
       const query = document.getElementById('filterText').value.toLowerCase().trim();
       const selectedTag = document.getElementById('tagSelect').value.toLowerCase().trim();
       const selectedPerf = document.getElementById('perfSelect').value;
+      const selectedPrice = document.getElementById('priceSelect').value;
 
       filteredGames = allGames.filter(g => {
         const matchText = !query || 
           g.name.toLowerCase().includes(query) ||
           (g.perf && g.perf.label.toLowerCase().includes(query)) ||
+          (g.priceInfo && g.priceInfo.finalFormatted.toLowerCase().includes(query)) ||
           (g.minSpec && g.minSpec.text.toLowerCase().includes(query)) ||
           g.tags.some(t => t.toLowerCase().includes(query)) ||
           g.categories.some(c => c.toLowerCase().includes(query));
@@ -1848,7 +2090,18 @@
           matchPerf = g.perf && g.perf.tier === selectedPerf;
         }
 
-        return matchText && matchTag && matchPerf;
+        let matchPrice = true;
+        if (selectedPrice === 'discounted') {
+          matchPrice = g.priceInfo && g.priceInfo.discountPercent > 0;
+        } else if (selectedPrice === 'discount50') {
+          matchPrice = g.priceInfo && g.priceInfo.discountPercent >= 50;
+        } else if (selectedPrice === 'free') {
+          matchPrice = g.priceInfo && g.priceInfo.status === 'free';
+        } else if (selectedPrice === 'regular') {
+          matchPrice = g.priceInfo && g.priceInfo.status === 'regular';
+        }
+
+        return matchText && matchTag && matchPerf && matchPrice;
       });
 
       renderGrid();
@@ -1862,22 +2115,43 @@
       const perfColHeader = `Que tan bien lo correra (${pc.cpu} + ${pc.gpu} + ${pc.ram}GB RAM)`;
 
       let csvContent = "\uFEFF";
-      csvContent += `AppID,Juego,Año,"${perfColHeader.replace(/"/g, '""')}",Horas Jugadas,Géneros,Categorías,Requisitos Mínimos,Requisitos Recomendados,Enlace Tienda\n`;
+      csvContent += `AppID,Juego,Año,"${perfColHeader.replace(/"/g, '""')}",Precio Normal,Descuento,Precio Actual,Horas Jugadas,Géneros,Categorías,Requisitos Mínimos,Requisitos Recomendados,Enlace Tienda\n`;
 
       allGames.forEach(g => {
         const titleEscaped = `"${g.name.replace(/"/g, '""')}"`;
         const yearVal = g.year || "";
         const perfEscaped = `"${(g.perf ? g.perf.label : '').replace(/"/g, '""')}"`;
+
+        let normalPrice = "N/D";
+        let discountPct = "0%";
+        let currentPrice = "N/D";
+
+        if (g.priceInfo) {
+          if (g.priceInfo.status === 'discounted') {
+            normalPrice = g.priceInfo.initialFormatted || g.priceInfo.finalFormatted;
+            discountPct = `-${g.priceInfo.discountPercent}%`;
+            currentPrice = g.priceInfo.finalFormatted;
+          } else if (g.priceInfo.status === 'regular') {
+            normalPrice = g.priceInfo.finalFormatted;
+            discountPct = "0%";
+            currentPrice = g.priceInfo.finalFormatted;
+          } else if (g.priceInfo.status === 'free') {
+            normalPrice = "Gratis";
+            discountPct = "0%";
+            currentPrice = "Gratis";
+          }
+        }
+
         const genresEscaped = `"${g.tags.join(', ').replace(/"/g, '""')}"`;
         const catsEscaped = `"${g.categories.join(', ').replace(/"/g, '""')}"`;
         const minEscaped = `"${(g.minSpec?.text || '').replace(/"/g, '""')}"`;
         const recEscaped = `"${(g.recSpec?.text || '').replace(/"/g, '""')}"`;
         const storeLink = `https://store.steampowered.com/app/${g.appid}`;
 
-        csvContent += `${g.appid},${titleEscaped},${yearVal},${perfEscaped},${g.playtime},${genresEscaped},${catsEscaped},${minEscaped},${recEscaped},${storeLink}\n`;
+        csvContent += `${g.appid},${titleEscaped},${yearVal},${perfEscaped},"${normalPrice}","${discountPct}","${currentPrice}",${g.playtime},${genresEscaped},${catsEscaped},${minEscaped},${recEscaped},${storeLink}\n`;
       });
 
-      downloadFile(csvContent, "biblioteca_steam_rendimiento.csv", "text/csv;charset=utf-8;");
+      downloadFile(csvContent, "biblioteca_steam_rendimiento_ofertas.csv", "text/csv;charset=utf-8;");
     }
 
     function exportTXT() {
@@ -1885,13 +2159,23 @@
 
       const pc = getActivePC();
       let txtContent = `============================================================\n`;
-      txtContent += `   REPORTE DE BIBLIOTECA Y RENDIMIENTO DE STEAM             \n`;
+      txtContent += `   REPORTE DE BIBLIOTECA, OFERTAS Y RENDIMIENTO DE STEAM    \n`;
       txtContent += `   PC: ${pc.cpu} + ${pc.gpu} (${pc.vram}GB VRAM) + ${pc.ram}GB RAM\n`;
       txtContent += `============================================================\n\n`;
 
       allGames.forEach((g, index) => {
+        let priceLine = "N/D";
+        if (g.priceInfo) {
+          if (g.priceInfo.status === 'discounted') {
+            priceLine = `${g.priceInfo.finalFormatted} (-${g.priceInfo.discountPercent}% | Antes: ${g.priceInfo.initialFormatted})`;
+          } else {
+            priceLine = g.priceInfo.finalFormatted;
+          }
+        }
+
         txtContent += `${index + 1}. ${g.name} ${g.year ? `(${g.year})` : ''}\n`;
         txtContent += `   - App ID: ${g.appid}\n`;
+        txtContent += `   - Precio Actual: ${priceLine}\n`;
         txtContent += `   - Rendimiento: ${g.perf ? g.perf.label : 'N/A'}\n`;
         txtContent += `   - Tiempo Jugado: ${g.playtime} horas\n`;
         if (g.tags.length > 0) txtContent += `   - Géneros: ${g.tags.join(', ')}\n`;
@@ -1900,7 +2184,7 @@
         txtContent += `   - Tienda: https://store.steampowered.com/app/${g.appid}\n\n`;
       });
 
-      downloadFile(txtContent, "biblioteca_steam_rendimiento.txt", "text/plain;charset=utf-8;");
+      downloadFile(txtContent, "biblioteca_steam_rendimiento_ofertas.txt", "text/plain;charset=utf-8;");
     }
 
     function downloadFile(content, fileName, mimeType) {
@@ -1918,7 +2202,7 @@
     // --- INICIALIZACIÓN ---
     function initTagDropdown() {
       const select = document.getElementById('tagSelect');
-      select.innerHTML = '<option value="">🏷️ Todas las etiquetas (300+ de SteamDB)...</option>';
+      select.innerHTML = '<option value="">🏷️ Etiquetas de Steam (300+)...</option>';
 
       const sorted = [...OFFICIAL_STEAM_TAGS].sort((a, b) => a.name.localeCompare(b.name));
       sorted.forEach(tag => {
